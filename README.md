@@ -1,8 +1,10 @@
-# Local Desktop
+# Choorti
 
-Local Desktop helps you run a desktop Linux environment on your Android device.
+Choorti helps you run a desktop Linux environment on your Android device.
 
-**Note**: It is expected that you already have a usable desktop experience, i.e., a large enough display (tablet or DEX), a physical keyboard, and optionally a mouse/trackpad. **Local Desktop aims to bridge the gap between the two platforms, not trying to "simulate" the desktop experience by introducing inconvenient interactions**.
+**Note**: It is expected that you already have a usable desktop experience, i.e., a large enough display (tablet or DEX), a physical keyboard, and optionally a mouse/trackpad. **Choorti aims to bridge the gap between the two platforms, not trying to "simulate" the desktop experience by introducing inconvenient interactions**.
+
+> Choorti is a fork of [Local Desktop](https://github.com/localdesktop/localdesktop). Original project by the Local Desktop authors, licensed under GPLv3. See [NOTICE](./NOTICE).
 
 ## How it works
 
@@ -26,9 +28,9 @@ cargo apk --release  # release APK
 cargo apk run        # build, install with adb and start the app
 ```
 
-The APK is written to `target/apk/<debug|release>/localdesktop.apk`. Only arm64 devices are supported.
+The APK is written to `target/apk/<debug|release>/choorti.apk`. Only arm64 devices are supported.
 
-#### Termux
+## Termux
 
 You can build the APK directly on your Android device. No NDK, SDK or JDK is needed:
 
@@ -37,9 +39,9 @@ pkg i rust
 cargo apk --release
 ```
 
-`bash scripts/build-termux.sh` does the same. Install the APK with `termux-open target/apk/release/localdesktop.apk`, but in some cases you may need to `mv` it to `~/storage/downloads` and install it from there. Make sure you have run `termux-setup-storage` before moving it outside Termux.
+`bash scripts/build-termux.sh` does the same. Install the APK with `termux-open target/apk/release/choorti.apk`, but in some cases you may need to `mv` it to `~/storage/downloads` and install it from there. Make sure you have run `termux-setup-storage` before moving it outside Termux.
 
-#### Linux/Mac/Windows
+## Linux/Mac/Windows
 
 Along with Rust, you need the Android target and the Android NDK:
 
@@ -50,7 +52,7 @@ brew install android-ndk # or the NDK from Android Studio's SDK Manager, or set 
 
 Then run `cargo apk`, or trigger the default build task by pressing `Ctrl+Shift+B`. `cargo apk --aab` builds an Android App Bundle for Google Play.
 
-#### Docker
+## Docker
 
 If you have issues setting up your local development environment as detailed above, you can make use of the included Dockerfile to build an APK on a single command. This will take a long time so it's not recommended if you can make use of any of the other methods
 
@@ -58,11 +60,11 @@ If you have issues setting up your local development environment as detailed abo
 make build-docker
 ```
 
-The APK is copied to `localdesktop.apk` in the project root.
+The APK is copied to `choorti.apk` in the project root.
 
-### How to develop
+How to develop
 
-#### Termux
+## Termux
 
 We recommend the following setup, but feel free to use your own favorite tools for development:
 
@@ -70,33 +72,44 @@ We recommend the following setup, but feel free to use your own favorite tools f
 pkg install helix helix-grammars rust-analyzer
 ```
 
-A wonderful thing about developing directly on Android is that an agent like [Codex on Termux](https://github.com/DioNanos/codex-termux) can **test the code for you** by running unit tests, reading the output, understanding what went wrong, and trying again. In my experience, this is not possible when cross-developing on other operating systems, so you have to run the tests yourself.
+A wonderful thing about developing directly on Android is that an agent like [Codex on Termux](https://github.com/DioNanos/codex-termux) can test the code for you by running unit tests, reading the output, understanding what went wrong, and trying again. In my experience, this is not possible when cross-developing on other operating systems, so you have to run the tests yourself.
 
 ![Developing on Android](./gh-pages/static/img/dev-from-android.webp)
 
-
-#### Linux/Mac/Windows
+## Linux/Mac/Windows
 
 Recommended setup:
 
-- **IDE**: Visual Studio Code
+- IDE: Visual Studio Code
 
 - **Extensions**:
 
-  - [Rust Analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
-  - Local Desktop Dev, the project's own extension in [`vscode-extension/`](./vscode-extension)
+  - Rust Analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+  - Choorti Dev, the project's own extension in vscode-extension/
   - [CodeLLDB](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb) 1.11.4 or newer
 
 - **Instructions**:
 
   1. Open Visual Studio Code.
-  2. Press <kbd>F5</kbd> (the `Local Desktop: Debug on Android` configuration). This will:
+  2. Press <kbd>F5</kbd> (the Choorti: Debug on Android configuration). This will:
      - Build the Rust code into an APK.
      - Install the APK on the selected device (USB or Wi‑Fi), and launch the app with LLDB attached.
      - Mirror the app's stdout/stderr into the Debug Console.
 
-![It is easy to debug](./gh-pages/static/img/debugable.webp)
+![Developing on Android](./gh-pages/static/img/debugable.webp)
 
-> **Tip**: You can debug the app on either a physical device or a virtual device.
+> Tip: You can debug the app on either a physical device or a virtual device.
 
-For more instructions on how to work on this project, please visit the [Developer Manual](https://localdesktop.github.io/docs/developer/understanding-the-architecture).
+For more instructions on how to work on this project, please visit the Developer Manual.
+
+```
+Also add a `NOTICE` file:
+
+Choorti
+Copyright (C) 2026 choorti
+Fork of Local Desktop, Copyright (C) the Local Desktop authors.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+```
